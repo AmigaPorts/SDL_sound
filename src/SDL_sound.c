@@ -764,6 +764,10 @@ int Sound_Rewind(Sound_Sample *sample)
     sample->flags &= ~SOUND_SAMPLEFLAG_ERROR;
     sample->flags &= ~SOUND_SAMPLEFLAG_EOF;
 
+    if (internal->stream)
+        SDL_AudioStreamClear(internal->stream);
+    internal->pending_eof = internal->pending_error = SDL_FALSE;
+
     return 1;
 } /* Sound_Rewind */
 
@@ -782,6 +786,10 @@ int Sound_Seek(Sound_Sample *sample, Uint32 ms)
     sample->flags &= ~SOUND_SAMPLEFLAG_EAGAIN;
     sample->flags &= ~SOUND_SAMPLEFLAG_ERROR;
     sample->flags &= ~SOUND_SAMPLEFLAG_EOF;
+
+    if (internal->stream)
+        SDL_AudioStreamClear(internal->stream);
+    internal->pending_eof = internal->pending_error = SDL_FALSE;
 
     return 1;
 } /* Sound_Rewind */

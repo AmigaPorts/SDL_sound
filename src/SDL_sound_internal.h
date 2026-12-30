@@ -19,6 +19,7 @@
 #endif
 
 #include "SDL_sound.h"
+#include "sound_names.h"
 
 /* SDL_AudioStream, which we use internally, didn't arrive until SDL 2.0.7. */
 #if !SDL_VERSION_ATLEAST(2, 0, 7)
