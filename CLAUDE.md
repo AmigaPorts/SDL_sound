@@ -1,10 +1,5 @@
-Generative AI, including large language models (LLMs), must not be used in
-any way when contributing to this project.
+This fork (AmigaPorts) allows the use of AI, including large language models
+(LLMs).
 
-We want our code to be art. We want to interact with real humans. Please don't
-submit AI-generated comments or code in bug reports or pull requests. We want
-to connect with you, not your computer.
-
-Any pull request to this project will ask you to confirm that you are the
-author and that you are contributing your changes under the zlib license.
-
+The original project, icculus/SDL_sound, does not allow it. Changes in this
+fork that were made with AI must not be submitted there.
