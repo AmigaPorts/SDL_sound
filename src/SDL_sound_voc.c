@@ -494,6 +494,7 @@ static int VOC_rewind(Sound_Sample *sample)
     const Sint64 rc = SDL_RWseek(internal->rw, v->start_pos, RW_SEEK_SET);
     BAIL_IF_MACRO(rc != v->start_pos, ERR_IO_ERROR, 0);
     v->rest = 0;
+    v->saw_term = 0;
     return 1;
 } /* VOC_rewind */
 
@@ -515,6 +516,7 @@ static int VOC_seek(Sound_Sample *sample, Uint32 ms)
     Uint32 offset = __Sound_convertMsToBytePos(&sample->actual, ms);
     const Sint64 origpos = SDL_RWtell(internal->rw);
     const Uint32 origrest = v->rest;
+    const int origterm = v->saw_term;
 
     BAIL_IF_MACRO(!VOC_rewind(sample), NULL, 0);
 
@@ -527,6 +529,7 @@ static int VOC_seek(Sound_Sample *sample, Uint32 ms)
         {
             SDL_RWseek(internal->rw, origpos, RW_SEEK_SET);
             v->rest = origrest;
+            v->saw_term = origterm;
             return 0;
         } /* if */
 
