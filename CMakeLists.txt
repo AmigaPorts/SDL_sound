@@ -188,6 +188,7 @@ set(SDLSOUND_HDRS
     src/dr_mp3.h
     src/SDL_sound.h
     src/SDL_sound_internal.h
+    src/sound_names.h
     src/stb_vorbis.h
 )
 source_group("src" FILES ${SDLSOUND_SRCS} ${SDLSOUND_HDRS} ${SDLSOUND_SHARED_SRCS})
@@ -224,7 +225,12 @@ if(SDLSOUND_BUILD_STATIC)
     set(SDLSOUND_LIB_TARGET SDL2_sound-static)
 endif()
 
-option(SDLSOUND_BUILD_SHARED "Build shared library" TRUE)
+set(SDLSOUND_SHARED_DEFAULT TRUE)
+if(CMAKE_SYSTEM_NAME MATCHES "^(WarpOS|AmigaOS3)" OR
+        (CMAKE_SYSTEM_NAME MATCHES "^Amiga(OS)?$" AND CMAKE_SYSTEM_PROCESSOR MATCHES "^m68"))
+    set(SDLSOUND_SHARED_DEFAULT FALSE)
+endif()
+option(SDLSOUND_BUILD_SHARED "Build shared library" ${SDLSOUND_SHARED_DEFAULT})
 if(SDLSOUND_BUILD_SHARED)
     add_library(SDL2_sound SHARED ${SDLSOUND_ALL_SRCS} ${SDLSOUND_SHARED_SRCS})
     add_library(SDL2_sound::SDL2_sound ALIAS SDL2_sound)
