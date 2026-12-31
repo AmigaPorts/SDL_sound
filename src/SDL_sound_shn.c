@@ -588,7 +588,7 @@ static int SHN_open(Sound_Sample *sample, const char *ext)
 
     if (shn->maxnlpc > 0)
     {
-        shn->qlpc = (int *) SDL_malloc((Uint32) (shn->maxnlpc * sizeof (Sint32)));
+        shn->qlpc = (Sint32 *) SDL_malloc((Uint32) (shn->maxnlpc * sizeof (Sint32)));
         if (shn->qlpc == NULL)
         {
             __Sound_SetError(ERR_OUT_OF_MEMORY);
